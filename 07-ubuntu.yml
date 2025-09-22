@@ -1,0 +1,9 @@
+- name: Ubuntu-specific example
+  hosts: web
+  become: yes
+  tasks:
+    - name: Install Apache on Debian/Ubuntu
+      apt:
+        name: apache2
+        state: present
+      when: ansible_os_family == 'Debian'

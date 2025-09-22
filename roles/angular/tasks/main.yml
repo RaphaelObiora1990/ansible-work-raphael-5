@@ -1,0 +1,4 @@
+---
+- name: Placeholder for Angular app deployment
+  debug:
+    msg: "Angular deployment steps go here."

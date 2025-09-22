@@ -1,0 +1,5 @@
+- name: Deploy HTML app via role
+  hosts: web
+  become: yes
+  roles:
+    - html

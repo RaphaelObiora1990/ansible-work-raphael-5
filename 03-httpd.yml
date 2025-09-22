@@ -1,0 +1,5 @@
+- name: Install and start Apache via role
+  hosts: web
+  become: yes
+  roles:
+    - apache

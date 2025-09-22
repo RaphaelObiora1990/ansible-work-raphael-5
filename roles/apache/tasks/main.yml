@@ -1,0 +1,13 @@
+---
+- name: Install Apache (RHEL/Amazon)
+  package:
+    name: httpd
+    state: present
+  when: ansible_os_family in ['RedHat','Amazon']
+
+- name: Start & enable Apache
+  service:
+    name: httpd
+    state: started
+    enabled: yes
+  when: ansible_os_family in ['RedHat','Amazon']

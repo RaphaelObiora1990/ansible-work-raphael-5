@@ -1,0 +1,8 @@
+- name: Food app placeholder (just deploy a page)
+  hosts: web
+  become: yes
+  tasks:
+    - copy:
+        src: Maintenance.html
+        dest: /var/www/html/index.html
+        mode: '0644'

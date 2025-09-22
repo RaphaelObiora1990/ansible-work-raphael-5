@@ -1,0 +1,14 @@
+- name: Multi-platform Apache using package var
+  hosts: web
+  become: yes
+  vars:
+    httpd_pkg: "{{ 'apache2' if ansible_os_family == 'Debian' else 'httpd' }}"
+    httpd_svc: "{{ 'apache2' if ansible_os_family == 'Debian' else 'httpd' }}"
+  tasks:
+    - package:
+        name: "{{ httpd_pkg }}"
+        state: present
+    - service:
+        name: "{{ httpd_svc }}"
+        state: started
+        enabled: yes

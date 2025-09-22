@@ -1,0 +1,7 @@
+- name: Simple e-comm stack (Apache + PHP + HTML)
+  hosts: web
+  become: yes
+  roles:
+    - apache
+    - php
+    - html

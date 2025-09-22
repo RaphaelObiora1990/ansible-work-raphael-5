@@ -1,0 +1,32 @@
+- name: Angular app (role placeholder)
+  hosts: web
+  become: yes
+  roles:
+    - angular
+YAMLansible-galaxy init --init-path roles apache
+cat > 14-angular-app.yml <<'YAML'
+- name: Angular app (role placeholder)
+  hosts: web
+  become: yes
+  roles:
+    - angular
+YAMLansible-galaxy init --init-path roles apache
+
+ansible-galaxy init --init-path roles html
+ansible-galaxy init --init-path roles html
+ansible-galaxy init --init-path roles php
+ansible-galaxy init --init-path roles angular
+cat > roles/apache/tasks/main.yml <<'YAML'
+---
+- name: Install Apache (RHEL/Amazon)
+  package:
+    name: httpd
+    state: present
+  when: ansible_os_family in ['RedHat','Amazon']
+
+- name: Start & enable Apache
+  service:
+    name: httpd
+    state: started
+    enabled: yes
+  when: ansible_os_family in ['RedHat','Amazon']

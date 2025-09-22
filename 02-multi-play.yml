@@ -1,0 +1,9 @@
+- name: Play 1 (web)
+  hosts: web
+  tasks:
+    - debug: msg="Hello web"
+
+- name: Play 2 (all)
+  hosts: all
+  tasks:
+    - debug: msg="Hello everyone"

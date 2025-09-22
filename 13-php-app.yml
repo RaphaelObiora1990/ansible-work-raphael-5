@@ -1,0 +1,5 @@
+- name: Deploy PHP app via role
+  hosts: web
+  become: yes
+  roles:
+    - php
